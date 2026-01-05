@@ -17,14 +17,14 @@ steps:
   ###
   # Create GCS bucket to store terraform state
   ###
-  - name: "gcr.io/cloud-builders/gsutil"
+  - name: "gcr.io/cloud-builders/gcloud"
     id: "create-tf-state-bucket"
     entrypoint: "/bin/bash"
     args:
       - "-xe"
       - "-c"
       - |
-        gsutil mb gs://${PROJECT_ID}-dyson-tf-state || true
+        gcloud storage buckets create gs://${PROJECT_ID}-dyson-tf-state || true
     waitFor: ["-"]
 # Initialize backend and select workspace    
   - id: "tf init"
